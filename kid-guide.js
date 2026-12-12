@@ -41,6 +41,7 @@ if (new URLSearchParams(location.search).get('embed') !== 'handbook') {
         <button id="kid-focus-toggle" class="kid-pill-btn" type="button" aria-pressed="false">◎ 儿童专注模式</button>
         <button id="kid-cartoon-quick" class="kid-pill-btn is-cartoon-cta" type="button">★ 儿童卡通模式</button>
         <button id="kid-timer-btn" class="kid-pill-btn" type="button" aria-pressed="false">◷ 5分钟小太阳</button>
+        <button id="kid-medals-btn" class="medal-nav-btn" type="button" data-open-medal-vault>🏅 勋章墙 <span class="medal-nav-count" data-medal-badge-count>0/12</span></button>
         <button id="kid-report-btn" class="kid-pill-btn" type="button" data-open-learning-report>📊 学习记录与建议</button>
         <button id="kid-sfx-btn" class="kid-pill-btn" type="button" aria-pressed="false">🔔 音效开</button>
       </div>

@@ -11,10 +11,12 @@
   <link rel="stylesheet" href="./portrait-appearance.css">
   <link rel="stylesheet" href="./cartoon-theme.css?v=20261212-cartoon-1">
   <link rel="stylesheet" href="./living-stage.css?v=20261212-living-1">
+  <link rel="stylesheet" href="./rewards-medals.css?v=20261212-medals-1">
   <script type="module" src="./app.js"></script>
   <script type="module" src="./portrait-appearance.js"></script>
-  <script type="module" src="./learning-report-ui.js?v=20261212-cartoon-1"></script>
+  <script type="module" src="./learning-report-ui.js?v=20261212-medals-1"></script>
   <script type="module" src="./living-stage.js?v=20261212-living-1"></script>
+  <script type="module" src="./rewards-medals-ui.js?v=20261212-medals-1"></script>
 </head>
 <body>
 <svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -29,7 +31,7 @@
 </defs></svg>
 <header class="site-header">
   <a class="brand" href="./robot-lab.html" aria-label="汽车人玩学乐园首页"><span class="brand-mark"><svg><use href="#i-bolt"/></svg></span><span><b>汽车人玩学乐园</b><small>LITTLE HEROES · SPEAKING CLUB</small></span></a>
-  <div class="header-right"><span class="local-badge"><i></i> 小小英雄，准备集合</span><button id="speaking-report-open" class="button ghost" type="button" data-open-learning-report>★ 学习记录与建议</button><button id="parent-open" class="button ghost">家长中心 <span aria-hidden="true">↗</span></button></div>
+  <div class="header-right"><span class="local-badge"><i></i> 小小英雄，准备集合</span><button id="speaking-medals-open" class="medal-nav-btn" type="button" data-open-medal-vault>🏅 勋章墙 <span class="medal-nav-count" data-medal-badge-count>0/12</span></button><button id="speaking-report-open" class="button ghost" type="button" data-open-learning-report>★ 学习记录与建议</button><button id="parent-open" class="button ghost">家长中心 <span aria-hidden="true">↗</span></button></div>
 </header>
 <div class="workspace">
   <aside class="mission-sidebar" aria-label="任务导航">

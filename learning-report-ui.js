@@ -1,4 +1,5 @@
 import { buildLearningReport, formatReportText, readAllLocalStores } from './learning-report.js';
+import { evaluateRewards } from './rewards-medals.js';
 
 const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
@@ -28,7 +29,9 @@ function ensureDialog() {
 }
 
 export function openLearningReport() {
-  const report = buildLearningReport(readAllLocalStores());
+  const stores = readAllLocalStores();
+  const report = buildLearningReport(stores);
+  const rewards = evaluateRewards(stores);
   const dialog = ensureDialog();
   const s = report.summary;
 
@@ -83,6 +86,13 @@ export function openLearningReport() {
       </div>
     </section>
     <section class="lr-section">
+      <h3>🏅 机器人荣誉勋章进度 <small>当前军衔：${esc(rewards.rank.icon)} Lv.${rewards.rank.level} ${esc(rewards.rank.title)} · 已解锁 ${rewards.unlockedCount}/${rewards.totalMedals} 枚</small></h3>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+        ${rewards.medals.filter(m => m.unlocked).map(m => `<span class="lr-rec-tag" style="background:#fff3c4;border-color:#e4b64c">🏅 ${esc(m.name)}</span>`).join('') || '<span style="font-size:11px;color:#7a8a78">点亮第 1 个小任务即可获得「大黄蜂破冰章」哦！</span>'}
+        <button type="button" class="medal-nav-btn" data-lr-open-medals style="margin-left:auto">打开完整勋章墙 →</button>
+      </div>
+    </section>
+    <section class="lr-section">
       <h3>🧭 近期学习轨迹</h3>
       ${timelineHtml}
     </section>
@@ -93,6 +103,10 @@ export function openLearningReport() {
   `;
 
   dialog.querySelector('[data-lr-close]').addEventListener('click', () => dialog.close());
+  dialog.querySelector('[data-lr-open-medals]')?.addEventListener('click', () => {
+    dialog.close();
+    window.robotMedals?.open?.();
+  });
   dialog.querySelector('#lr-download-btn').addEventListener('click', () => {
     const text = formatReportText(report);
     const url = URL.createObjectURL(new Blob(['\ufeff' + text], { type: 'text/plain;charset=utf-8' }));
