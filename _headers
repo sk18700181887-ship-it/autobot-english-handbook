@@ -23,5 +23,8 @@
 /handbook-audio/*
   Cache-Control: public, max-age=86400
 
+/adventure-audio/*
+  Cache-Control: public, max-age=86400
+
 /downloads/*
   Cache-Control: public, max-age=86400

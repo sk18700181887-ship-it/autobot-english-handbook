@@ -13,12 +13,12 @@
 <body>
 <header class="book-header">
   <a class="book-brand" href="./handbook.html"><span class="brand-symbol">ϟ</span><span><b>小小汽车人</b><small>MY FIRST ENGLISH ADVENTURE</small></span></a>
-  <nav aria-label="手册工具"><a href="./speaking.html">口语基地 ↗</a><button id="wordbank-open">词语宝库</button><button id="parents-open">陪练指南</button><a class="print-link" href="./handbook-print.html" target="_blank">打印手册 ↗</a></nav>
+  <nav aria-label="手册工具"><a href="./speaking.html">口语基地 ↗</a><a href="./robot-lab.html">维修站 ↗</a><button id="wordbank-open">词语宝库</button><button id="parents-open">陪练指南</button><a class="print-link" href="./handbook-print.html" target="_blank">打印手册 ↗</a></nav>
 </header>
 <div class="book-shell">
   <aside class="book-sidebar" aria-label="十二周课程目录">
     <div class="sidebar-heading"><span class="eyebrow">THE ADVENTURE MAP</span><h2>我们的冒险地图<span>12 周 · 慢慢来</span></h2></div>
-    <div class="map-progress"><div><span id="completed-label">0 / 12 周有足迹</span><span>✦</span></div><progress id="book-progress" max="12" value="0" aria-label="有学习足迹的周数"></progress></div>
+    <div class="map-progress"><div><span id="completed-label">0 / 12 周有足迹</span><span>✦</span></div><progress id="book-progress" max="12" value="0" aria-label="有学习足迹的周数"></progress><div id="handbook-adventure-count" class="sidebar-adventure-note"></div></div>
     <nav id="week-map" aria-label="选择一周"></nav>
     <div class="sidebar-note"><b>说一个词，也很棒。</b><p>每天约 15 分钟，和大人一起玩。喜欢的主题，可以再来一周。</p><span>FOR OUR LITTLE CAPTAIN · AGE 6</span></div>
   </aside>
@@ -30,9 +30,10 @@
     <div class="daily-strip"><span><b>本周的小脚印</b><small>玩过一天，点亮一颗星</small></span><div id="day-stars" role="group" aria-label="本周七天练习记录"></div><span class="daily-time">◷ 每天约 15 分钟</span></div>
     <div class="learning-grid">
       <section class="scene-card" aria-labelledby="scene-title">
-        <div class="scene-heading"><div><span class="eyebrow" id="scene-tag">EARTH BASE / 01</span><h2 id="scene-title">汽车人集合基地</h2></div><span class="scene-live"><i></i> 3D 探索</span></div>
+        <div class="scene-heading"><div><span class="eyebrow" id="scene-tag">EARTH BASE / 01</span><h2 id="scene-title">汽车人集合基地</h2></div><div class="scene-heading-tools"><button id="handbook-style-toggle" class="style-pill" type="button" aria-pressed="false" title="切换电影造型或卡通玩具">电影 3D</button><span class="scene-live"><i></i> 3D 探索</span></div></div>
         <p class="scene-story" id="scene-story"></p>
-        <div class="companion-switch" role="group" aria-label="选择三维伙伴"><button data-character="bumblebee" aria-pressed="true"><img src="./assets/bumblebee.png" alt=""><span>大黄蜂<small>BUMBLEBEE</small></span><i></i></button><button data-character="optimus" aria-pressed="false"><img src="./assets/optimus.png" alt=""><span>擎天柱<small>OPTIMUS PRIME</small></span><i></i></button></div>
+        <div id="companion-switch" class="companion-switch" role="group" aria-label="选择三维伙伴"><button data-character="bumblebee" aria-pressed="true"><img src="./assets/bumblebee.png" alt=""><span>大黄蜂<small>BUMBLEBEE</small></span><i></i></button><button data-character="optimus" aria-pressed="false"><img src="./assets/optimus.png" alt=""><span>擎天柱<small>OPTIMUS PRIME</small></span><i></i></button></div>
+        <div class="handbook-scenes" id="handbook-scenes" role="group" aria-label="切换七套三维场景"><button type="button" data-handbook-scene="base" aria-pressed="true">☀ 工坊</button><button type="button" data-handbook-scene="city" aria-pressed="false">▥ 城市</button><button type="button" data-handbook-scene="garage" aria-pressed="false">⚙ 车间</button><button type="button" data-handbook-scene="forest" aria-pressed="false">♣ 森林</button><button type="button" data-handbook-scene="space" aria-pressed="false">✦ 星空</button><button type="button" data-handbook-scene="celebration" aria-pressed="false">⚑ 庆典</button><button type="button" data-handbook-scene="rescue" aria-pressed="false">✚ 救援</button></div>
         <div class="model-window">
           <iframe id="lesson-model" src="./robot-lab.html?embed=handbook&amp;character=bumblebee" title="课程里的汽车人三维互动" loading="eager"></iframe>
           <div class="model-pending" id="model-pending" role="status"><span class="loading-gear">⚙</span><b>伙伴正在就位…</b><small>首次打开正在下载 3D 模型，可以先听词。</small></div>
@@ -40,7 +41,7 @@
         </div>
         <div class="model-controls" role="group" aria-label="三维操作"><button data-model-action="explode">⤢ 拆开看看</button><button data-model-action="assemble">◈ 重新组装</button><button data-model-action="reset" aria-label="恢复三维伙伴正面视角">↺ 正面</button></div>
         <div id="scene-play" class="scene-play-host"></div>
-        <div class="scene-task"><span>小队长的 3D 任务</span><p id="lab-prompt"></p><button id="lab-demonstrate">让伙伴示范 ↗</button></div>
+        <div class="scene-task"><span>小队长的 3D 任务</span><p id="lab-prompt"></p><div class="scene-task-actions"><button id="lab-demonstrate">让伙伴示范 ↗</button><a id="lab-adventure-link" class="adventure-jump" href="./robot-lab.html?character=bumblebee&amp;scene=base&amp;adventure=1#robot-zone">去玩三步维修冒险 ϟ</a></div></div>
         <p class="model-note">拖动旋转 · 双指或滚轮缩放 · 点击零件听单词<br>电影造型身体分组示意 · <a href="./robot-lab-credits.html" target="_blank">模型与声音来源</a></p>
       </section>
       <section class="activity-card" aria-labelledby="activity-title">
@@ -65,7 +66,7 @@
         </div>
         <div id="panel-mission" class="activity-panel" role="tabpanel" aria-labelledby="tab-mission" hidden>
           <div class="mission-illustration"><img src="./assets/bumblebee.png" alt=""><span>YOUR MISSION<b>✦</b></span><img src="./assets/optimus.png" alt=""></div>
-          <span class="eyebrow">IT'S YOUR TURN, CAPTAIN!</span><h3 id="mission-title"></h3><p id="mission-instruction"></p><div class="mission-success"><span>可以这样完成</span><p id="mission-success"></p></div><button id="mission-done" class="primary-button">✦ 我们完成任务啦</button><div id="mission-celebration" class="mission-celebration" role="status" hidden>Mission complete! 这一周有你的勇敢足迹啦。</div><p id="review-note" class="gentle-note"></p>
+          <span class="eyebrow">IT'S YOUR TURN, CAPTAIN!</span><h3 id="mission-title"></h3><p id="mission-instruction"></p><div class="mission-success"><span>可以这样完成</span><p id="mission-success"></p></div><div class="mission-actions"><button id="mission-done" class="primary-button">✦ 我们完成任务啦</button><a id="mission-adventure-link" class="secondary-adventure-link" href="./robot-lab.html?character=bumblebee&amp;scene=base&amp;adventure=1#robot-zone">带伙伴去 3D 维修站冒险 →</a></div><div id="mission-celebration" class="mission-celebration" role="status" hidden>Mission complete! 这一周有你的勇敢足迹啦。</div><p id="review-note" class="gentle-note"></p>
         </div>
         <div class="step-navigation"><button id="step-back" class="quiet-button" disabled>← 上一步</button><span>听 → 拍 → 说 → 玩</span><button id="step-next">去拍手唱 →</button></div>
       </section>

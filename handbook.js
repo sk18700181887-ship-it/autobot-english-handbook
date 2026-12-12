@@ -1,6 +1,8 @@
 import {handbookWeeks,handbookMeta,handbookWordBank,handbookParentPhrases} from './handbook-data.js';
 import {createHandbookAudio} from './handbook-audio.js';
 import {createScenePlay} from './handbook-play.js';
+import {characters,portraitPath} from './characters.js';
+import {filmRobots,filmRobotPortrait} from './film-robots.js';
 
 const $=selector=>document.querySelector(selector);
 const $$=selector=>[...document.querySelectorAll(selector)];
@@ -22,7 +24,8 @@ const state={days:{},missions:[],lastWeek:1,offsets:{}};
 for(const week of handbookWeeks){state.days[week.id]=Array.from({length:7},(_,i)=>saved.days?.[week.id]?.[i]===true);state.offsets[week.id]=Number.isInteger(saved.offsets?.[week.id])?Math.max(0,saved.offsets[week.id])%week.words.length:0;}
 state.missions=Array.isArray(saved.missions)?saved.missions.filter(id=>handbookWeeks.some(w=>w.id===id)):[];
 state.lastWeek=handbookWeeks.some(w=>w.id===saved.lastWeek)?saved.lastWeek:1;
-let activeWeek,activeStep='words',activeCharacter='bumblebee',sequence=0,toastTimer,modelWordTimer;
+let activeWeek,activeStep='words',activeCharacter='bumblebee',activeScene='base',activeStyle='film',sequence=0,toastTimer,modelWordTimer;
+const crewById=Object.fromEntries(characters.map(c=>[c.id,c]));
 let labReady=false,labTransportReady=false,queuedConfiguration=null,modelTimeout;
 let modelIntent={part:null,action:'assemble'};
 const visited=new Set();
@@ -60,17 +63,48 @@ function renderWords(){
   $('#all-words').innerHTML=words.map(word=>`<button class="word-chip" data-word="${escape(word.en)}">${escape(word.en)}<small>${escape(word.zh)}</small></button>`).join('');
   $('#word-count').textContent=`${words.length} 个词 · 慢慢认识`;
 }
+function renderCompanions(){
+  const host=$('#companion-switch');if(!host)return;
+  host.innerHTML=characters.map(c=>{
+    const hasFilm=Boolean(filmRobots[c.id]);
+    const img=c.id==='bumblebee'?'./assets/bumblebee.png':c.id==='optimus'?'./assets/optimus.png':(hasFilm?filmRobotPortrait(c.id):portraitPath(c.id));
+    return `<button type="button" data-character="${escape(c.id)}" aria-pressed="${c.id===activeCharacter}"><img src="${escape(img)}" alt="" loading="lazy"><span>${escape(c.name)}<small>${escape(c.en.toUpperCase())}</small></span><i></i></button>`;
+  }).join('');
+}
+function updateAdventureLinks(){
+  const href=`./robot-lab.html?character=${encodeURIComponent(activeCharacter)}&scene=${encodeURIComponent(activeScene)}&style=${encodeURIComponent(filmRobots[activeCharacter]?activeStyle:'cartoon')}&adventure=1#robot-zone`;
+  const a1=$('#lab-adventure-link'),a2=$('#mission-adventure-link');
+  if(a1)a1.href=href;
+  if(a2){a2.href=href;a2.textContent=`带${crewById[activeCharacter]?.name||'伙伴'}去 3D 维修站冒险 →`;}
+  const toggle=$('#handbook-style-toggle');
+  if(toggle){
+    const hasFilm=Boolean(filmRobots[activeCharacter]);
+    const isCartoon=!hasFilm||activeStyle==='cartoon';
+    toggle.disabled=!hasFilm;
+    toggle.setAttribute('aria-pressed',String(isCartoon));
+    toggle.textContent=isCartoon?'卡通 3D':'电影 3D';
+  }
+  for(const button of $$('[data-handbook-scene]'))button.setAttribute('aria-pressed',String(button.dataset.handbookScene===activeScene));
+  const note=$('#handbook-adventure-count');
+  if(note){
+    try{const raw=JSON.parse(localStorage.getItem('autobot-repair-adventures-v1')||'[]');note.textContent=Array.isArray(raw)&&raw.length?`⚙ 维修站已完成 ${raw.length} 次协作冒险`:'⚙ 可随时联动 3D 维修冒险';}catch{note.textContent='';}
+  }
+}
 function postModel(message){$('#lesson-model').contentWindow?.postMessage(message,location.origin);}
-function configureModel({part=modelIntent.part,action=modelIntent.action}={}){
+function configureModel({part=modelIntent.part,action=modelIntent.action,scene=activeScene,style=activeStyle}={}){
   modelIntent={part,action};
-  const message={type:'handbook:configure',character:activeCharacter,part,action,scene:sceneCodes[activeWeek.id-1]};
+  activeScene=scene;
+  const effectiveStyle=filmRobots[activeCharacter]?style:'cartoon';
+  const message={type:'handbook:configure',character:activeCharacter,part,action,scene:activeScene,style:effectiveStyle};
   labReady=false;
+  updateAdventureLinks();
   if(labTransportReady){queuedConfiguration=null;postModel(message);}else queuedConfiguration=message;
 }
 function setCharacter(character,{configure=true}={}){
-  if(!['bumblebee','optimus'].includes(character))return;
+  if(!crewById[character])return;
   const changed=activeCharacter!==character;activeCharacter=character;
   for(const button of $$('[data-character]'))button.setAttribute('aria-pressed',String(button.dataset.character===character));
+  updateAdventureLinks();
   if(configure){if(changed)$('#model-pending').hidden=false;configureModel();}
 }
 function modelAction(action,part){if(!labReady){showToast('伙伴还在就位，稍等一下就能玩。');return;}modelIntent={part:part??null,action:action==='reset'?'assemble':action};postModel({type:'handbook:action',action,part});}
@@ -89,7 +123,7 @@ function setStep(step,{focus=false}={}){
   if(focus)$(`#tab-${step}`).focus();
 }
 function renderWeek(id,{push=false}={}){
-  const week=handbookWeeks.find(item=>item.id===Number(id))||handbookWeeks[0];activeWeek=week;modelIntent={part:week.lab.part,action:week.lab.action};stopAll();state.lastWeek=week.id;save();
+  const week=handbookWeeks.find(item=>item.id===Number(id))||handbookWeeks[0];activeWeek=week;activeScene=sceneCodes[week.id-1];modelIntent={part:week.lab.part,action:week.lab.action};stopAll();state.lastWeek=week.id;save();
   $('#chapter-number').textContent=`WEEK ${String(week.id).padStart(2,'0')}`;$('#chapter-stage').textContent=stageNames[week.stage];$('#chapter-title').innerHTML=`${escape(week.title)}<span>${escape(week.englishTitle)}</span>`;$('#chapter-goal').textContent=week.goal;
   $('#scene-title').textContent=week.scene?.split(/[·｜|]/)[0]||week.title;
   $('#scene-tag').textContent=`AUTOBOT FIELD TRIP / ${String(week.id).padStart(2,'0')}`;$('#scene-story').textContent=week.sceneDescription;
@@ -119,7 +153,9 @@ $('.activity-tabs').addEventListener('keydown',event=>{if(!['ArrowRight','ArrowL
 $('#step-back').addEventListener('click',()=>setStep(steps[Math.max(0,steps.indexOf(activeStep)-1)]));
 $('#step-next').addEventListener('click',()=>{const index=steps.indexOf(activeStep);if(index<3)setStep(steps[index+1]);else if(activeWeek.id<12)renderWeek(activeWeek.id+1,{push:true});});
 $('#previous-week').addEventListener('click',()=>renderWeek(activeWeek.id-1,{push:true}));$('#next-week').addEventListener('click',()=>renderWeek(activeWeek.id+1,{push:true}));
-for(const button of $$('[data-character]'))button.addEventListener('click',()=>{stopAll();setCharacter(button.dataset.character);});
+$('#companion-switch').addEventListener('click',event=>{const button=event.target.closest('[data-character]');if(button){stopAll();setCharacter(button.dataset.character);}});
+$('#handbook-scenes').addEventListener('click',event=>{const button=event.target.closest('[data-handbook-scene]');if(!button)return;stopAll();activeScene=button.dataset.handbookScene;configureModel({scene:activeScene});});
+$('#handbook-style-toggle').addEventListener('click',()=>{if(!filmRobots[activeCharacter])return;stopAll();activeStyle=activeStyle==='film'?'cartoon':'film';$('#model-pending').hidden=false;configureModel({style:activeStyle});});
 for(const button of $$('[data-model-action]'))button.addEventListener('click',()=>modelAction(button.dataset.modelAction));
 $('#lab-demonstrate').addEventListener('click',()=>{configureModel({part:activeWeek.lab.part,action:activeWeek.lab.action});void say(activeWeek.lab.prompt,{slow:true});});
 $('#chant-tempo').addEventListener('change',()=>{$('#bpm-label').textContent=`${$('#chant-tempo').value} BPM`;stopAll();});
@@ -168,6 +204,7 @@ $('#lesson-model').addEventListener('load',()=>{labReady=false;labTransportReady
 window.addEventListener('popstate',()=>renderWeek(new URLSearchParams(location.search).get('week')||1));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll();});
 window.addEventListener('pagehide',event=>{stopAll();if(!event.persisted){audio.dispose();scenePlay.dispose();}});
-window.handbook={get week(){return activeWeek.id;},get step(){return activeStep;},get character(){return activeCharacter;},get modelReady(){return labReady;},get audioState(){return audio.state;},get audioAvailable(){return audio.available;},get progress(){return JSON.parse(JSON.stringify(state));}};
+window.handbook={get week(){return activeWeek.id;},get step(){return activeStep;},get character(){return activeCharacter;},get scene(){return activeScene;},get style(){return filmRobots[activeCharacter]?activeStyle:'cartoon';},get crewCount(){return characters.length;},get modelReady(){return labReady;},get audioState(){return audio.state;},get audioAvailable(){return audio.available;},get progress(){return JSON.parse(JSON.stringify(state));}};
+renderCompanions();
 renderWeek(new URLSearchParams(location.search).get('week')||state.lastWeek);
 postModel({type:'handbook:ping'});

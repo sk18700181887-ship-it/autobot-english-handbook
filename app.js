@@ -1,15 +1,10 @@
 import { missions } from './curriculum.js';
 import { assessAnswer, normalize } from './answer-engine.js';
+import { characters, portraitPath, moviePortrait } from './characters.js';
 
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const icon = id => `<svg class="icon" aria-hidden="true"><use href="#i-${id}"/></svg>`;
-const characters = [
-  { id: 'bumblebee', name: '大黄蜂', en: 'Bumblebee', note: '你的活力口语搭档', color: '#ffd34e', portrait: '#f4dda0', pitch: 1.12 },
-  { id: 'optimus', name: '擎天柱', en: 'Optimus Prime', note: '勇敢开口，队长陪着你', color: '#95d5e5', portrait: '#c3d9df', pitch: .83 },
-  { id: 'jazz', name: '爵士', en: 'Jazz', note: '轻松聊聊，一起找点乐趣', color: '#bbdfc6', portrait: '#d0e0d2', pitch: 1.02 },
-  { id: 'ironhide', name: '铁皮', en: 'Ironhide', note: '稳稳练习，一起完成任务', color: '#f7ad8f', portrait: '#e5d0c2', pitch: .88 },
-];
 const storageKey = 'autobot-speaking-club-v1';
 const defaults = { mission: missions[0].id, character: 'bumblebee', completed: [], days: {}, counts: { total: 0, voice: 0, choice: 0, typed: 0 }, settings: { auto: true, chinese: true, choices: true, rate: .9 } };
 let persistenceWarning = false;
@@ -30,7 +25,9 @@ function readProgress() {
 }
 const progress = readProgress();
 let mission = missions.find(m => m.id === progress.mission);
-let character = characters.find(c => c.id === progress.character);
+const requestedCharacter = new URLSearchParams(location.search).get('character');
+let character = characters.find(c => c.id === requestedCharacter) || characters.find(c => c.id === progress.character);
+progress.character=character.id;
 let phase = 'idle';
 let roundIndex = 0;
 let childName = '';
@@ -47,7 +44,7 @@ let voices = [];
 const synthesis = window.speechSynthesis;
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 let audioManifest = {};
-const audioReady = fetch('./audio/manifest.json').then(response => response.ok ? response.json() : {}).then(value => { audioManifest = value; }).catch(() => {});
+const audioReady = fetch('./audio/manifest.json').then(response => response.ok ? response.json() : {}).then(value => { audioManifest = value; $('#audio-count').textContent=Object.keys(value).length; }).catch(() => {});
 
 function today() {
   const date = new Date();
@@ -81,12 +78,20 @@ function renderNavigation() {
   $('#today-count').textContent = progress.days[today()] || 0;
 }
 function renderPartners() {
-  $('#partners').innerHTML = characters.map(c => `<button class="partner-option" data-character="${c.id}" aria-label="${c.name}" aria-pressed="${c.id === character.id}" style="--portrait-bg:${c.portrait}"><span class="partner-portrait"><img src="./assets/${c.id}.png" alt="" width="1024" height="1536"></span><span><b>${c.name}</b><small>${c.en.toUpperCase()}</small></span><span class="partner-selected" aria-hidden="true"></span></button>`).join('');
+  $('#partners').innerHTML = characters.map(c => `<button class="partner-option" data-character="${c.id}" aria-label="${c.name}" aria-pressed="${c.id === character.id}" style="--portrait-bg:${c.portrait}"><span class="partner-portrait"><img src="${portraitPath(c.id)}" alt="" width="240" height="300"></span><span><b>${c.name}</b><small>${c.role}</small></span><span class="partner-selected" aria-hidden="true"></span></button>`).join('');
   $('#partner-en').textContent = character.en.toUpperCase(); $('#partner-name').textContent = character.name;
-  $('#partner-note').textContent = character.note; $('#hero-image').src = `./assets/${character.id}.png`; $('#hero-image').alt = character.name;
+  $('#partner-note').textContent = character.note; $('#hero-image').src = portraitPath(character.id); $('#hero-image').alt = character.name;
+  const movieImage=moviePortrait(character.id);
+  $('#hero-image').classList.toggle('is-movie-portrait',Boolean(movieImage));
+  $('#movie-version').hidden=!movieImage;
+  $('#movie-version').textContent=movieImage?`${character.movie.film} · ${character.movie.year}`:'';
+  $('#movie-source').hidden=!movieImage;
+  $('#movie-source').href=`./movie-art-credits.html#${character.id}`;
+  $('#character-stage').classList.toggle('has-workshop-scene',character.id==='bumblebee'&&Boolean(movieImage));
+  $('#lab-partner-count').textContent=`${characters.length} 位伙伴 · 动手拆装 · 收集探索徽章`;
   $('#character-stage').style.setProperty('--accent', character.color);
   $('#start span').textContent = `和${character.name}开始`;
-  $('#robot-lab-entry').href = `./robot-lab.html?character=${character.id === 'optimus' ? 'optimus' : 'bumblebee'}`;
+  $('#robot-lab-entry').href = `./robot-lab.html?character=${character.id}`;
   $('#greeting').textContent = `Hello, friend!`;
 }
 const sceneColors = ['#b8a65d', '#4eb6be', '#8ba9d2', '#b0b59a', '#d2aa76', '#83c7b9', '#b2b67c', '#98a7cb', '#a3b9ae', '#6f9fb4', '#caac8b', '#d2b35f'];

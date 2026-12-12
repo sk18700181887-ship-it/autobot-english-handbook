@@ -1,0 +1,22 @@
+{
+    "Touch my head.":  "6dd53f6b935b3ceb.wav",
+    "Touch my chest.":  "fd2457a9f35704cd.wav",
+    "Touch my arms.":  "c8e4ced095bf33b8.wav",
+    "Touch my hands.":  "d3f6673ccf33d127.wav",
+    "Touch my legs.":  "82e05aa65384ce80.wav",
+    "Touch my feet.":  "06c9ed324653d747.wav",
+    "Put my head back.":  "356eaee7cecdfbb9.wav",
+    "Put my chest back.":  "dbe332cf721a6776.wav",
+    "Put my arms back.":  "38ea2880a39f295b.wav",
+    "Put my hands back.":  "265e915fb94311ac.wav",
+    "Put my legs back.":  "c14f5b5bc50cf960.wav",
+    "Put my feet back.":  "8b6115e9b825ae88.wav",
+    "Find the blue battery.":  "fd77b8430dc47ca7.wav",
+    "Find the green battery.":  "53592ed1e866cc8b.wav",
+    "Find the yellow battery.":  "c130b192b76f6b89.wav",
+    "You found it! Good job!":  "5ecff7b66dc9700e.wav",
+    "You fixed it! Thank you!":  "8e3ad4f3f63ea834.wav",
+    "We did it! Thank you, friend!":  "04eb35c9a2b87598.wav",
+    "I can help!":  "976f1e4f0f0ed3a3.wav",
+    "Awesome teamwork! Let\u0027s go!":  "c31be1b62a9c4faa.wav"
+}

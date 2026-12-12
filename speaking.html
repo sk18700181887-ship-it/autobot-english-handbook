@@ -7,7 +7,10 @@
   <title>汽车人口语基地 · 和变形金刚一起说英语</title>
   <link rel="icon" type="image/svg+xml" href="./assets/badge.svg">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./speaking-playland.css">
+  <link rel="stylesheet" href="./portrait-appearance.css">
   <script type="module" src="./app.js"></script>
+  <script type="module" src="./portrait-appearance.js"></script>
 </head>
 <body>
 <svg class="icon-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -21,7 +24,7 @@
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
 </defs></svg>
 <header class="site-header">
-  <a class="brand" href="./speaking.html" aria-label="汽车人口语基地首页"><span class="brand-mark"><svg><use href="#i-bolt"/></svg></span><span><b>汽车人口语基地</b><small>AUTOBOT SPEAKING CLUB</small></span></a>
+  <a class="brand" href="./robot-lab.html" aria-label="汽车人玩学乐园首页"><span class="brand-mark"><svg><use href="#i-bolt"/></svg></span><span><b>汽车人玩学乐园</b><small>LITTLE HEROES · SPEAKING CLUB</small></span></a>
   <div class="header-right"><span class="local-badge"><i></i> 小小英雄，准备集合</span><button id="parent-open" class="button ghost">家长中心 <span aria-hidden="true">↗</span></button></div>
 </header>
 <div class="workspace">
@@ -32,15 +35,16 @@
   </aside>
   <main>
     <div class="page-intro"><div><span class="eyebrow">TRANSMISSION / EARTH BASE</span><h1>今天，和汽车人聊什么？</h1></div><button id="map-open" class="button map-toggle"><svg class="icon"><use href="#i-map"/></svg>任务地图</button><div class="day-progress"><svg class="icon"><use href="#i-bolt"/></svg><span>今日互动 <b id="today-count">0</b> 轮</span></div></div>
+    <div class="portrait-controls"><span>角色配图</span><div class="portrait-picker" role="group" aria-label="角色配图风格"><button type="button" data-portrait-style="cartoon" aria-pressed="false">卡通版</button><button type="button" data-portrait-style="film" aria-pressed="true">电影版</button></div><a href="./movie-art-credits.html">配图图鉴 ↗</a></div>
     <section class="partner-picker" aria-label="选择口语伙伴"><span class="picker-label">我的伙伴</span><div id="partners" class="partners"></div></section>
-    <a id="handbook-entry" class="robot-lab-entry" href="./handbook.html"><span class="lab-entry-mark">✦</span><span><b>小小汽车人 · 12周学习手册</b><small>6岁亲子版 · 大黄蜂与擎天柱 3D 课程 · 节奏跟读 · 可打印</small></span><strong>翻开冒险手册 ↗</strong></a>
-    <a id="robot-lab-entry" class="robot-lab-entry" href="./robot-lab.html?character=bumblebee"><span class="lab-entry-mark">⤢</span><span><b>汽车人维修站</b><small>电影造型 3D · 拆一拆身体部位，说一句英语</small></span><strong>进入拆解训练 ↗</strong></a>
+    <a id="handbook-entry" class="robot-lab-entry" href="./handbook.html"><span class="lab-entry-mark">✦</span><span><b>小小汽车人 · 12周学习手册</b><small>6岁亲子版 · 18位伙伴与7套3D场景 · 节奏跟读 · 可打印</small></span><strong>翻开冒险手册 ↗</strong></a>
+    <a id="robot-lab-entry" class="robot-lab-entry" href="./robot-lab.html?character=bumblebee"><span class="lab-entry-mark">⤢</span><span><b>汽车人维修站</b><small id="lab-partner-count">18 位伙伴 · 三步维修冒险 · 收集探索徽章</small></span><strong>进入玩学基地 ↗</strong></a>
     <div class="adventure-board">
       <section id="character-stage" class="character-stage" aria-label="口语伙伴">
         <div class="stage-top"><span><i></i> EARTH LINK · 已连接</span><span id="stage-number">MISSION 01</span></div>
         <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="stage-grid"></div><div class="skyline" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="character-label"><span id="partner-en">BUMBLEBEE</span><h2 id="partner-name">大黄蜂</h2><p id="partner-note">你的活力口语搭档</p></div>
-        <img id="hero-image" class="hero-image" src="./assets/bumblebee.png" alt="大黄蜂" width="1024" height="1536">
+        <div class="character-label"><span id="partner-en">BUMBLEBEE</span><h2 id="partner-name">大黄蜂</h2><p id="partner-note">你的活力口语搭档</p><p id="movie-version" hidden></p><a id="movie-source" href="./movie-art-credits.html" hidden>角色配图说明 ↗</a></div>
+        <img id="hero-image" class="hero-image" src="./assets/cartoon/bumblebee.svg" alt="大黄蜂" width="240" height="300">
         <div class="scene-token"><span id="scene-icon" aria-hidden="true">👋</span><div><small>本次任务</small><b id="scene-title">你好，汽车人</b></div></div>
         <div class="platform"></div><div class="stage-bottom"><span class="voice-light" id="voice-light"><i></i><span id="partner-state">等待你的呼叫</span></span><span>BE BRAVE. SPEAK UP.</span></div>
       </section>
@@ -82,7 +86,7 @@
     <label><span><b>显示回答小抄</b><small>提供三句可选回答，降低开口难度</small></span><input id="setting-choices" type="checkbox" checked></label>
     <label><span><b>伙伴说话速度</b><small>内置英语录音，随时可以慢放</small></span><select id="setting-rate"><option value="0.75">慢慢说</option><option value="0.9" selected>自然慢速</option><option value="1">正常速度</option></select></label>
   </div>
-  <div class="parent-tip"><b>陪孩子用，效果更好</b><p>这是围绕主题的引导式对话，会识别常见英文回答并接话；没有连接大模型，不提供任意话题聊天或发音评分。选句完成同样会记录为互动。</p><p>内置 236 条英语录音，在本机播放；使用统一英语合成音色，并非电影配音。录音中称呼孩子为 partner，英文昵称用于文字互动。</p><p>语音识别由浏览器提供，推荐用 Chrome / Edge 并允许麦克风；部分设备或网络无法识别时，可点选或打字。语音可能由浏览器服务处理；本站不保存孩子的录音或聊天内容。无需使用孩子的真实姓名。</p></div>
+  <div class="parent-tip"><b>陪孩子用，效果更好</b><p>这是围绕主题的引导式对话，会识别常见英文回答并接话；没有连接大模型，不提供任意话题聊天或发音评分。选句完成同样会记录为互动。</p><p>内置 <span id="audio-count">242</span> 条英语录音，在本机播放；使用统一英语合成音色，并非电影配音。录音中称呼孩子为 partner，英文昵称用于文字互动。</p><p>语音识别由浏览器提供，推荐用 Chrome / Edge 并允许麦克风；部分设备或网络无法识别时，可点选或打字。语音可能由浏览器服务处理；本站不保存孩子的录音或聊天内容。无需使用孩子的真实姓名。</p></div>
   <div class="parent-stats" id="parent-stats"></div><a class="reference-link" href="./plan-note.html" target="_blank" rel="noopener">查看 12 周课程说明 ↗</a>
 </dialog>
 <dialog id="map-dialog" class="map-dialog"><div class="dialog-heading"><div><span class="eyebrow">CHOOSE YOUR MISSION</span><h2>去哪里冒险？</h2></div><button class="icon-button" data-close aria-label="关闭任务地图"><svg class="icon"><use href="#i-close"/></svg></button></div><nav id="mobile-mission-nav" aria-label="选择口语任务"></nav></dialog>

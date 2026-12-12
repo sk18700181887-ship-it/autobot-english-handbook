@@ -1,0 +1,25 @@
+.portrait-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 16px;color:#536b58;font:12px/1.5 "Microsoft YaHei",sans-serif}
+.portrait-controls>span{font-weight:700;letter-spacing:1px}
+.portrait-picker{display:inline-flex;gap:4px;padding:4px;border:1px solid #dce4d3;background:#f3f4e7;border-radius:30px}
+.portrait-picker button{border:0;border-radius:24px;padding:8px 17px;background:transparent;color:#657761;font:inherit;cursor:pointer}
+.portrait-picker button[aria-pressed=true]{background:#365c46;color:#fff;box-shadow:0 3px 8px #365c461a}
+.portrait-picker button:focus-visible{outline:3px solid #d1a44b;outline-offset:2px}
+.portrait-controls>a{color:inherit;font-size:11px;text-underline-offset:3px;margin-left:auto}
+#hero-image[data-portrait-layout=still]{width:88%;height:43%;left:6%;bottom:100px;border:5px solid #fff9eb;border-radius:20px;object-fit:cover;box-shadow:0 10px 25px #253e4724}
+#hero-image[data-portrait-layout=card]{height:62%;width:auto;max-width:75%;left:50%;right:auto;bottom:48px;translate:-50% 0;border-radius:20px;object-fit:contain}
+.hero-arcee[data-portrait-layout=still]{right:1%;bottom:6%;width:41%;height:auto;max-height:43%;border:5px solid #fff9eb;border-radius:18px;transform:rotate(5deg);box-shadow:0 10px 22px #273c4025}
+.hero-bot[data-portrait-layout=cutout]{filter:drop-shadow(0 12px 10px #45604d26)}
+.partner-portrait img[data-portrait-layout=still],.character-switch img[data-portrait-layout=still]{object-fit:cover;border-radius:12px}
+.partner-portrait img[data-portrait-layout=card],.character-switch img[data-portrait-layout=card]{border-radius:10px}
+.handbook-embed .portrait-controls{display:none}
+@media(max-width:700px){
+  .portrait-controls{gap:8px;font-size:11px;margin-bottom:12px}
+  .portrait-picker button{padding:7px 13px}
+  .portrait-controls>a{font-size:10px}
+  .has-workshop-scene .character-label{top:41px}
+  .has-workshop-scene #movie-version{line-height:1.35}
+  .has-workshop-scene #movie-source{display:block;line-height:1.3;margin-top:2px}
+  #hero-image[data-portrait-layout=still]{width:57%;height:57%;left:auto;right:9px;bottom:48px;border-width:3px;border-radius:14px;object-fit:cover}
+  #hero-image[data-portrait-layout=card]{width:auto;max-width:57%;height:82%;left:auto;right:0;bottom:15px;translate:none}
+  .hero-arcee[data-portrait-layout=still]{width:42%;border-width:3px}
+}

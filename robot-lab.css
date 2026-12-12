@@ -37,3 +37,6 @@
 .handbook-embed[data-lab-scene=space] .viewport-heading,.handbook-embed[data-lab-scene=space] .viewport-heading b,.handbook-embed[data-lab-scene=space] .scene-hint{color:#f3f3e5}
 .handbook-embed .load-status{background:linear-gradient(145deg,#edf0e4ed,#dce5d4ed)}
 @media(max-width:480px){.lab-links{gap:9px}.handbook-link{font-size:10px}.lab-brand{font-size:12px}.handbook-embed .viewport-heading{left:12px;right:12px;font-size:8px}.handbook-embed #embedded-scene-name{font-size:9px;margin-left:0;padding-left:6px}.handbook-embed #view-state{font-size:8px}.handbook-embed .viewport-heading>span:first-child{gap:5px}.handbook-embed .scene-hint{font-size:9px}.handbook-embed .assembly-button{font-size:11px}.handbook-embed .part-focus{left:auto;right:12px;max-width:calc(100% - 24px)}}
+.lab-toolbar{flex-wrap:wrap}.lab-toolbar #model-credits{font-size:10px;white-space:nowrap;color:#577165;text-underline-offset:3px}
+#crew-list img.is-film-model{object-fit:contain;padding:0;background:radial-gradient(ellipse,#d6ded6 0%,#e9ece3 70%);border-radius:8px}
+.model-note{margin:0 0 14px;padding:10px 14px;border-radius:12px;background:#f2eee1;color:#43524b;font-size:13px;line-height:1.7}

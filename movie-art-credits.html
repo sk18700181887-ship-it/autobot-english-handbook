@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>角色配图图鉴 · 汽车人玩学乐园</title><link rel="icon" href="./assets/badge.svg" type="image/svg+xml">
+<style>body{margin:0;background:#fffbf3;color:#405364;font:15px/1.8 "Microsoft YaHei",sans-serif}main{max-width:1100px;margin:auto;padding:36px 22px}a{color:#587e60}h1{font-size:30px}h2{font-size:20px;margin:15px 0 8px}.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}article{min-width:0;background:#fff;padding:20px;border:1px solid #e4e9da;border-radius:20px;scroll-margin-top:20px}.pictures{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pictures figure{margin:0;min-width:0}.pictures img{display:block;width:100%;height:240px;object-fit:contain;background:#e7eedf;border-radius:14px}.pictures figcaption{font-size:12px;color:#7a857d;text-align:center}.scene{margin:25px 0}.scene img{width:100%;max-height:350px;object-fit:cover;border-radius:14px}.fine{font-size:12px;color:#748273}article p{margin:8px 0}@media(max-width:650px){.gallery{grid-template-columns:1fr}.pictures img{height:200px}h1{font-size:25px}}</style></head>
+<body><main><a href="./robot-lab.html">← 返回玩学基地</a> · <a href="./speaking.html">去口语冒险</a><h1>十八位伙伴，两种相遇方式。</h1><p>卡通版采用项目自绘插画；电影版采用下方逐张标注的角色画面、宣传渲染或包装图。两种配图可以随时切换。</p><div id="gallery" class="gallery"></div>
+<article class="scene"><h2>童趣探索工坊</h2><img src="./assets/scenes/discovery-workshop.webp" alt="奶油黄与鼠尾草绿的童趣探索工坊"><p>空场景由 gpt-image-2 于 2026-11-30 单独生成，原始输出 1536 × 1024。上方角色配图来自所列资料，并非本次 AI 重绘。</p></article>
+<p class="fine">配图与可拆装三维模型分别记录。二维图片切换不改变三维部件位置或动画。首批十位伙伴提供电影三维模型与卡通玩具双模式；新增八位伙伴提供电影配图与可拆装卡通三维玩具。</p><p class="fine">角色权利归各自权利人。TFWiki 文件页的 fair-use 说明不代表商业许可；擎天柱配图来源页标注 CC BY-NC 4.0，角色权利另计。<a href="./robot-lab-credits.html">模型与声音来源 ↗</a></p>
+<script type="module">
+import {characters,portraitPath,moviePortrait} from './characters.js';
+import {moviePortraitPresentations} from './movie-portrait-presentations.js';
+const make=(tag,text)=>{const el=document.createElement(tag);if(text)el.textContent=text;return el;};
+for(const character of characters){
+ const asset=moviePortrait(character.id),info=moviePortraitPresentations[character.id];
+ const card=make('article');card.id=character.id;
+ card.append(make('h2',character.name+' / '+character.en));
+ const pictures=make('div');pictures.className='pictures';
+ for(const cartoon of [true,false]){const figure=make('figure'),image=make('img');image.src=portraitPath(character.id,{cartoon});image.alt=character.name+(cartoon?'卡通插画':'电影配图');image.loading='lazy';figure.append(image,make('figcaption',cartoon?'卡通版 · 项目自绘':'电影版 · '+info.kindLabel));pictures.append(figure);}
+ card.append(pictures,make('p',info.film+(info.year?' · '+info.year:'')),make('p','原始尺寸：'+info.sourceSize.join(' × ')+' 像素'));
+ const source=make('a','查看图片出处 ↗');source.href=asset.sourceURL;source.target='_blank';source.rel='noopener noreferrer';card.append(source);
+ card.append(make('p',info.layout==='cutout'?'保留角色姿态与造型，本地处理背景并缩放为网页配图。':'保留原有构图和背景，制作网页尺寸版本。'));
+ if(character.id==='bumblebee')card.append(make('p','Industrial Light & Magic 电影 CG 宣传图，© 2007 DreamWorks / Paramount / Hasbro。与维修站的 TLK 三维造型属于不同版本。'));
+ if(character.id==='optimus')card.append(make('p','红蓝电影造型；来源没有可靠标明具体片次，因此不标注确定年份。'));
+ document.querySelector('#gallery').append(card);
+}
+</script></main></body></html>
