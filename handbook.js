@@ -3,6 +3,8 @@ import {createHandbookAudio} from './handbook-audio.js';
 import {createScenePlay} from './handbook-play.js';
 import {characters,portraitPath} from './characters.js';
 import {filmRobots,filmRobotPortrait} from './film-robots.js';
+import {stageForWeek,pickSpacedReviewWords,readCycleStorage,saveCycleStorage,markCycleStep,addCycleStar} from './learning-cycle.js';
+import {createKidSfx} from './kid-sfx.js';
 
 const $=selector=>document.querySelector(selector);
 const $$=selector=>[...document.querySelectorAll(selector)];
@@ -26,6 +28,8 @@ state.missions=Array.isArray(saved.missions)?saved.missions.filter(id=>handbookW
 state.lastWeek=handbookWeeks.some(w=>w.id===saved.lastWeek)?saved.lastWeek:1;
 let activeWeek,activeStep='words',activeCharacter='bumblebee',activeScene='base',activeStyle='film',sequence=0,toastTimer,modelWordTimer;
 const crewById=Object.fromEntries(characters.map(c=>[c.id,c]));
+const sfx=createKidSfx();
+let quizState=null;
 let labReady=false,labTransportReady=false,queuedConfiguration=null,modelTimeout;
 let modelIntent={part:null,action:'assemble'};
 const visited=new Set();
@@ -56,6 +60,52 @@ function renderDays(){
   $('#day-stars').innerHTML=state.days[activeWeek.id].map((done,i)=>`<button class="day-star" data-day="${i}" aria-pressed="${done}" aria-label="第${i+1}天${done?'已练习，点击取消':'未记录，点击点亮'}">${done?'★':'☆'}<span>${i+1}</span></button>`).join('');
 }
 function picture(word){const color=colors[word];if(color)return `<span class="word-pic"><span style="display:block;width:30px;height:30px;border-radius:50%;background:${color};box-shadow:inset -3px -4px 0 #00000010,0 0 0 1px #69756220"></span></span>`;return `<span class="word-pic" aria-hidden="true">${escape(pictures[word]||'✦')}</span>`;}
+function recordCycleProgress(stepId,extraStar=0){
+  let data=readCycleStorage();
+  data=markCycleStep(data,stepId).state;
+  if(extraStar>0)data=addCycleStar(data,extraStar);
+  saveCycleStorage(data);
+}
+function renderCycleStrip(){
+  const host=$('#handbook-cycle-strip');if(!host||!activeWeek)return;
+  const stage=stageForWeek(activeWeek.id);
+  const review=pickSpacedReviewWords(handbookWeeks,activeWeek.id,3);
+  const reviewHtml=review.length
+    ? `<small>间隔复习（温故知新）：</small>${review.map(w=>`<button type="button" class="review-chip" data-review-word="${escape(w.en)}" title="来自第 ${w.fromWeek} 周">${escape(w.en)}<span>${escape(w.zh)} · W${w.fromWeek}</span></button>`).join('')}`
+    : `<small>第 1 周先轻松交朋友，从第 2 周起将自动出现 1/3/7 周间隔复习词卡。</small>`;
+  host.innerHTML=`<div class="handbook-cycle-stage"><span class="handbook-stage-pill" style="background:${stage.color}">${stage.range} · ${stage.title}</span><span>${stage.focus}</span></div><div class="handbook-review-bar">${reviewHtml}</div>`;
+}
+function resetFlashQuiz(){
+  quizState=null;
+  const body=$('#flash-quiz-body');if(body)body.hidden=true;
+  const btn=$('#flash-quiz-start');if(btn)btn.textContent='开始挑战 →';
+}
+function nextQuizQuestion(){
+  if(!quizState)return;
+  const target=quizState.targets[quizState.index];
+  const pool=activeWeek.words.filter(w=>w.en!==target.en);
+  const distractors=[];
+  while(distractors.length<2&&pool.length){
+    const pick=pool.splice(Math.floor(Math.random()*pool.length),1)[0];
+    if(pick)distractors.push(pick);
+  }
+  const choices=[target,...distractors].sort(()=>Math.random()-.5);
+  quizState.currentTarget=target;quizState.locked=false;
+  $('#flash-quiz-progress').textContent=`第 ${quizState.index+1} / ${quizState.targets.length} 题 · 听声音找卡片`;
+  $('#flash-quiz-status').textContent='听一听英语，点出对应的卡片吧！';
+  $('#flash-quiz-options').innerHTML=choices.map(w=>`<button type="button" class="flash-quiz-option" data-quiz-choice="${escape(w.en)}"><span aria-hidden="true">${escape(pictures[w.en]||'✦')}</span><b>${escape(w.en)}</b><small>${escape(w.zh)}</small></button>`).join('');
+  void say(target.en,{slow:true});
+}
+function startFlashQuiz(){
+  if(!activeWeek?.words?.length)return;
+  const pool=[...activeWeek.words].sort(()=>Math.random()-.5);
+  const targets=pool.slice(0,Math.min(3,pool.length));
+  quizState={targets,index:0,hits:0,locked:false,currentTarget:null};
+  $('#flash-quiz-body').hidden=false;
+  $('#flash-quiz-start').textContent='重新出题 ↻';
+  sfx.pop();
+  nextQuizQuestion();
+}
 function renderWords(){
   const words=activeWeek.words,offset=state.offsets[activeWeek.id];
   const today=Array.from({length:Math.min(3,words.length)},(_,i)=>words[(offset+i)%words.length]);
@@ -135,7 +185,7 @@ function renderWeek(id,{push=false}={}){
   $('#dialogue-lines').innerHTML=week.dialogue.map((line,i)=>`<button class="dialogue-line" data-line="${i}" data-speaker="${escape(line.speaker)}" data-say="${escape(line.en)}">${line.speaker==='child'?'<span class="child-avatar" aria-hidden="true">🧑‍🚀</span>':`<img src="./assets/${line.speaker}.png" alt="">`}<span class="line-copy"><span class="speaker">${escape(characterNames[line.speaker]||'伙伴')}</span><b>${escape(line.en)}</b><small>${escape(line.zh)}</small></span><span class="line-sound" aria-hidden="true">♪</span></button>`).join('');
   $('#mission-title').textContent=week.mission.title;$('#mission-instruction').textContent=week.mission.instruction;$('#mission-success').textContent=week.mission.success;$('#review-note').textContent=week.review;
   $('#mission-celebration').hidden=!state.missions.includes(week.id);$('#mission-done').textContent=state.missions.includes(week.id)?'✦ 已完成，还想再玩一次':'✦ 我们完成任务啦';
-  clearTimeout(modelWordTimer);$('#model-word').hidden=true;renderMap();renderDays();renderWords();scenePlay.render(week);setCharacter(week.lab.character);setStep('words');
+  clearTimeout(modelWordTimer);$('#model-word').hidden=true;resetFlashQuiz();renderCycleStrip();renderMap();renderDays();renderWords();scenePlay.render(week);setCharacter(week.lab.character);setStep('words');
   document.title=`第${week.id}周 · ${week.title} — 小小汽车人学习手册`;
   const url=new URL(location.href);url.searchParams.set('week',String(week.id));if(push)history.pushState({week:week.id},'',url);else history.replaceState({week:week.id},'',url);
   if(innerWidth<=700)$('.week-link[aria-current="page"]')?.scrollIntoView({block:'nearest',inline:'center'});
@@ -172,8 +222,37 @@ $('#dialogue-play').addEventListener('click',async()=>{
     else await new Promise(resolve=>setTimeout(resolve,350));
   }}finally{if(token===sequence){$('#dialogue-play').textContent='▶ 听一段示范';$('#sound-bar').hidden=true;for(const line of $$('.dialogue-line'))line.classList.remove('is-current');}}
 });
+$('#handbook-cycle-strip').addEventListener('click',event=>{
+  const chip=event.target.closest('[data-review-word]');if(!chip)return;
+  sfx.pop();recordCycleProgress('warmup');void say(chip.dataset.reviewWord,{slow:true});
+});
+$('#flash-quiz-start').addEventListener('click',startFlashQuiz);
+$('#flash-quiz-replay').addEventListener('click',()=>{if(quizState?.currentTarget)void say(quizState.currentTarget.en,{slow:true});});
+$('#flash-quiz-options').addEventListener('click',event=>{
+  const btn=event.target.closest('[data-quiz-choice]');if(!btn||!quizState||quizState.locked)return;
+  const chosen=btn.dataset.quizChoice,expected=quizState.currentTarget.en;
+  if(chosen===expected){
+    quizState.locked=true;quizState.hits++;btn.classList.add('is-right');
+    if(quizState.index+1>=quizState.targets.length){
+      sfx.celebrate();sfx.confetti($('#flash-quiz'));
+      recordCycleProgress('warmup',1);
+      $('#flash-quiz-status').textContent=`★ 全部找对啦（${quizState.hits}/${quizState.targets.length}）！奖励 1 颗专注小星星！`;
+      $('#flash-quiz-start').textContent='再玩一局 ↻';
+    }else{
+      sfx.chime();
+      $('#flash-quiz-status').textContent='找对啦！真专注，马上来下一题～';
+      quizState.index++;
+      setTimeout(()=>{if(quizState)nextQuizQuestion();},650);
+    }
+  }else{
+    btn.classList.add('is-wrong');sfx.encourage();
+    $('#flash-quiz-status').textContent='差一点点，再听一遍声音找找看哦～';
+    void say(expected,{slow:true});
+  }
+});
 $('#mission-done').addEventListener('click',()=>{
   if(!state.missions.includes(activeWeek.id)){state.missions.push(activeWeek.id);const day=state.days[activeWeek.id].indexOf(false);if(day!==-1)state.days[activeWeek.id][day]=true;save();renderMap();renderDays();}
+  recordCycleProgress('speak',1);sfx.celebrate();sfx.confetti($('#mission-done'));
   $('#mission-celebration').hidden=false;$('#mission-done').textContent='✦ 已完成，还想再玩一次';void say('Mission complete!');
 });
 function openDialog(selector){stopAll();$(selector).showModal();}

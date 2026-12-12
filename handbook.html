@@ -8,6 +8,7 @@
   <link rel="icon" href="./assets/badge.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./handbook.css">
   <link rel="stylesheet" href="./handbook-play.css">
+  <link rel="stylesheet" href="./kid-guide.css?v=20261212-upgrade-2">
   <script type="module" src="./handbook.js"></script>
 </head>
 <body>
@@ -28,6 +29,7 @@
       <div class="chapter-stamp" aria-hidden="true"><span>JUNIOR</span><b>ϟ</b><span>CAPTAIN</span></div>
     </section>
     <div class="daily-strip"><span><b>本周的小脚印</b><small>玩过一天，点亮一颗星</small></span><div id="day-stars" role="group" aria-label="本周七天练习记录"></div><span class="daily-time">◷ 每天约 15 分钟</span></div>
+    <div id="handbook-cycle-strip" class="handbook-cycle-strip" aria-label="学习周期与间隔复习"></div>
     <div class="learning-grid">
       <section class="scene-card" aria-labelledby="scene-title">
         <div class="scene-heading"><div><span class="eyebrow" id="scene-tag">EARTH BASE / 01</span><h2 id="scene-title">汽车人集合基地</h2></div><div class="scene-heading-tools"><button id="handbook-style-toggle" class="style-pill" type="button" aria-pressed="false" title="切换电影造型或卡通玩具">电影 3D</button><span class="scene-live"><i></i> 3D 探索</span></div></div>
@@ -52,6 +54,14 @@
           <div id="today-words" class="today-words"></div>
           <div class="all-words-heading"><span>本周词语地图</span><span id="word-count"></span></div><div id="all-words" class="all-words" aria-label="本周全部词汇"></div>
           <div class="sentence-prompt"><span>本周的小句子 · 每次选一句</span><div id="key-patterns"></div></div>
+          <section id="flash-quiz" class="flash-quiz-card" aria-label="闪电听词寻宝小游戏">
+            <div class="flash-quiz-head"><div><b>⚡ 闪电听词寻宝（3 题小挑战）</b><small>听伙伴读英语，点出正确的大图标卡片，集中注意力！</small></div><button id="flash-quiz-start" class="flash-quiz-start" type="button">开始挑战 →</button></div>
+            <div id="flash-quiz-body" class="flash-quiz-body" hidden>
+              <div class="flash-quiz-prompt"><span id="flash-quiz-progress">第 1 / 3 题 · 听声音找卡片</span><button id="flash-quiz-replay" class="flash-quiz-replay" type="button">◖)) 再听一遍</button></div>
+              <div id="flash-quiz-options" class="flash-quiz-options"></div>
+              <p id="flash-quiz-status" class="flash-quiz-status" role="status" aria-live="polite"></p>
+            </div>
+          </section>
           <p class="gentle-note">不着急背单词，也不用写。能指对、愿意模仿，就很棒。</p>
         </div>
         <div id="panel-chant" class="activity-panel" role="tabpanel" aria-labelledby="tab-chant" hidden>
