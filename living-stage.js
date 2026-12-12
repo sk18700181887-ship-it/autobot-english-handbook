@@ -37,18 +37,20 @@ if (typeof window !== 'undefined' && new URLSearchParams(location.search).get('e
   // =========================================================================
   const stage = document.getElementById('character-stage');
   if (stage) {
-    const moodCycle = ['auto', 'sunny', 'space', 'forest', 'party', 'city', 'rescue'];
-    const moodLabels = { auto: '跟随任务', sunny: '阳光工坊', space: '梦幻星空', forest: '森林萤火', party: '庆典派对', city: '霓虹城市', rescue: '勇敢救援' };
-    const weekMoods = ['sunny', 'party', 'city', 'sunny', 'forest', 'rescue', 'party', 'forest', 'city', 'city', 'rescue', 'party'];
+    const moodCycle = ['auto', 'sunny', 'city', 'garage', 'forest', 'space', 'party', 'rescue'];
+    const moodLabels = { auto: '跟随任务', sunny: '秘密机库 / 阳光', city: '都市黄昏大道', garage: '重型机甲车间', forest: '红杉森林营地', space: '近地轨道空间站', party: '海湾日落庆典', rescue: '峡谷救援停机坪' };
+    const filmSceneMap = { sunny: 'base', city: 'city', garage: 'garage', forest: 'forest', space: 'space', party: 'celebration', rescue: 'rescue' };
+    const weekMoods = ['sunny', 'garage', 'city', 'garage', 'sunny', 'garage', 'forest', 'forest', 'space', 'city', 'rescue', 'party'];
     let manualMood = 'auto';
     let reactionIndex = 0;
     const cheers = ['🙌 High five!', '⚡ Energy up!', '★ You rock!', '💖 Nice job!', '🚀 Roll out!'];
 
-    // 1. Insert animated multi-layer scenic backdrop
+    // 1. Insert animated multi-layer scenic backdrop (includes photorealistic movie set layer for film mode)
     const backdrop = document.createElement('div');
     backdrop.className = 'living-backdrop';
     backdrop.setAttribute('aria-hidden', 'true');
     backdrop.innerHTML = `
+      <span class="living-film-bg" id="living-film-bg"></span>
       <span class="living-sunbeam"></span>
       <span class="living-cloud c1"></span>
       <span class="living-cloud c2"></span>
@@ -86,14 +88,18 @@ if (typeof window !== 'undefined' && new URLSearchParams(location.search).get('e
     stage.append(toys);
 
     function syncMissionMood() {
-      if (manualMood !== 'auto') {
-        stage.dataset.livingMood = manualMood;
-        return;
+      let mood = manualMood;
+      if (mood === 'auto') {
+        const pill = document.getElementById('mission-pill')?.textContent || '';
+        const num = parseInt(pill, 10);
+        mood = num >= 1 && num <= 12 ? weekMoods[num - 1] : 'sunny';
       }
-      const pill = document.getElementById('mission-pill')?.textContent || '';
-      const num = parseInt(pill, 10);
-      const mood = num >= 1 && num <= 12 ? weekMoods[num - 1] : 'sunny';
       stage.dataset.livingMood = mood;
+      const filmBg = document.getElementById('living-film-bg');
+      if (filmBg) {
+        const fileId = filmSceneMap[mood] || 'base';
+        filmBg.style.backgroundImage = `url('./assets/scenes/film/film-${fileId}.webp')`;
+      }
     }
 
     function showReaction(text) {

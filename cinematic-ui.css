@@ -1,0 +1,219 @@
+/* Cinematic Film Mode HUD & Cross-Site Visual Polish Layer.
+   Strictly preserves web/robot-lab.css untouched and keeps cartoon mode warm & playful. */
+
+/* === 1. Robot Lab Film Mode: Cybertronian Titanium Glass HUD === */
+html[data-model-style='film']:not(.handbook-embed) .viewport-shell {
+  border: 2.5px solid #3c5d70;
+  background: radial-gradient(ellipse at 50% 35%, #233847, #0e1821);
+  box-shadow:
+    inset 0 0 0 1px #7dd8f544,
+    0 18px 42px #0f212e36,
+    0 6px 0 #263d4b;
+}
+html[data-model-style='film']:not(.handbook-embed) .viewport-shell:before,
+html[data-model-style='film']:not(.handbook-embed) .viewport-shell:after {
+  content: '';
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  z-index: 6;
+}
+html[data-model-style='film']:not(.handbook-embed) .viewport-shell:before {
+  top: 10px;
+  left: 10px;
+  border-top: 2.5px solid #ffd166cc;
+  border-left: 2.5px solid #ffd166cc;
+  border-radius: 6px 0 0 0;
+}
+html[data-model-style='film']:not(.handbook-embed) .viewport-shell:after {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 2.5px solid #6be0ffcc;
+  border-right: 2.5px solid #6be0ffcc;
+  border-radius: 0 0 6px 0;
+}
+html[data-model-style='film']:not(.handbook-embed) .viewport-heading {
+  color: #edf7ff;
+  text-shadow: 0 2px 8px #08131d99;
+}
+html[data-model-style='film']:not(.handbook-embed) .viewport-heading > span:first-child {
+  background: #10202cb8;
+  border: 1px solid #76d4f54a;
+  border-radius: 999px;
+  padding: 5px 12px;
+  backdrop-filter: blur(8px);
+}
+html[data-model-style='film']:not(.handbook-embed) #embedded-scene-name {
+  border-left-color: #82c8e266;
+  color: #ffd97d;
+  font-weight: 700;
+}
+html[data-model-style='film']:not(.handbook-embed) #view-state {
+  background: #10202cb8;
+  border: 1px solid #ffd26652;
+  border-radius: 999px;
+  padding: 4px 11px;
+  color: #ffe39c;
+  backdrop-filter: blur(8px);
+}
+html[data-model-style='film']:not(.handbook-embed) .camera-button,
+html[data-model-style='film']:not(.handbook-embed) .hello-button,
+html[data-model-style='film']:not(.handbook-embed) .lab-fx-btn {
+  background: #11212ec4;
+  border: 1.5px solid #7bd7f759;
+  color: #f0f8ff;
+  box-shadow: 0 4px 14px #06101855;
+  backdrop-filter: blur(10px);
+}
+html[data-model-style='film']:not(.handbook-embed) .camera-button:hover,
+html[data-model-style='film']:not(.handbook-embed) .hello-button:hover,
+html[data-model-style='film']:not(.handbook-embed) .lab-fx-btn:hover {
+  background: #1b364ae0;
+  border-color: #ffd266cc;
+  color: #fff6d6;
+}
+html[data-model-style='film']:not(.handbook-embed) .scene-hint {
+  color: #e2eff8dd;
+  text-shadow: 0 1px 6px #07111a;
+}
+html[data-model-style='film']:not(.handbook-embed) .part-focus {
+  background: #101f2cd9;
+  border: 1.5px solid #ffd06088;
+  border-left: 5px solid #ffbe3b;
+  color: #f3f9ff;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 26px #07111a66;
+}
+html[data-model-style='film']:not(.handbook-embed) .part-focus b {
+  color: #ffd56b;
+}
+html[data-model-style='film']:not(.handbook-embed) .part-focus > div > span,
+html[data-model-style='film']:not(.handbook-embed) .part-focus .focus-eyebrow {
+  color: #b7d7e8;
+}
+html[data-model-style='film']:not(.handbook-embed) .part-focus button {
+  color: #7ee3ff;
+}
+
+/* Film mode crew cards refined metallic framing */
+html[data-model-style='film'] .character-switch button {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f7f3 100%);
+  transition: transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s, border-color .18s;
+}
+html[data-model-style='film'] .character-switch button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px #2137471a;
+}
+html[data-model-style='film'] .character-switch button[aria-pressed='true'] {
+  border-color: #e8b038;
+  background: linear-gradient(180deg, #fffdf4 0%, #fff0c4 100%);
+  box-shadow: 0 5px 14px #d9a12b2e, 0 3px 0 #d7a132;
+}
+
+/* === 2. Speaking Club Film Mode: Photorealistic Movie Sets + Cinema Vignette === */
+.living-film-bg {
+  position: absolute;
+  inset: -4%;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity .5s ease, background-image .4s ease;
+  animation: cinema-ken-burns 22s ease-in-out infinite alternate;
+}
+html[data-portrait-style='film'] .character-stage .living-film-bg {
+  opacity: 1;
+}
+html[data-portrait-style='film'] .character-stage {
+  background: #14212c !important;
+  border: 2px solid #3c5869;
+}
+html[data-portrait-style='film'] .character-stage:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  transform: none;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  background: linear-gradient(180deg, #0d1824b8 0%, #0d182436 28%, #0d182412 58%, #0c1722cc 100%) !important;
+}
+html[data-portrait-style='film'] .character-stage .living-cloud {
+  opacity: .14;
+}
+html[data-portrait-style='film'] .character-stage .character-label h2,
+html[data-portrait-style='film'] .character-stage .character-label > span,
+html[data-portrait-style='film'] .character-stage .character-label p,
+html[data-portrait-style='film'] .character-stage .stage-top,
+html[data-portrait-style='film'] .character-stage .stage-bottom,
+html[data-portrait-style='film'] .character-stage .voice-light,
+html[data-portrait-style='film'] .character-stage #movie-version,
+html[data-portrait-style='film'] .character-stage #movie-source {
+  color: #f4f9ff !important;
+  text-shadow: 0 2px 10px #06101acc;
+}
+html[data-portrait-style='film'] .character-stage .hero-image {
+  filter: drop-shadow(0 16px 22px #050d1680);
+}
+html[data-portrait-style='film'] .character-stage .stage-toy-btn {
+  background: #11222fd1;
+  border-color: #79d2f25e;
+  color: #f3f9ff;
+  box-shadow: 0 3px 10px #060f1866;
+}
+html[data-portrait-style='film'] .character-stage .stage-toy-btn:hover {
+  background: #1c394de8;
+  border-color: #ffd15ecc;
+  color: #fff5cf;
+}
+html[data-portrait-style='film'] .character-stage .scene-token {
+  background: #122432d9;
+  border-color: #ffd16670;
+  color: #ffe7a8;
+  box-shadow: 0 6px 16px #07111a55;
+  backdrop-filter: blur(8px);
+}
+html[data-portrait-style='film'] .character-stage .scene-token small {
+  color: #a9cce0;
+}
+
+/* === 3. Global Premium Micro-Polish & Sheen === */
+.hero-cta,
+.primary-button,
+.adventure-start-row button,
+.medal-nav-btn {
+  position: relative;
+  overflow: hidden;
+}
+.hero-cta:after,
+.medal-nav-btn:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, #ffffff52 48%, transparent 76%);
+  transform: translateX(-130%);
+  transition: transform .55s ease;
+  pointer-events: none;
+}
+.hero-cta:hover:after,
+.medal-nav-btn:hover:after {
+  transform: translateX(130%);
+}
+.site-header,
+.lab-header {
+  backdrop-filter: blur(10px);
+}
+
+@keyframes cinema-ken-burns {
+  0% { transform: scale(1.02) translate(0, 0); }
+  100% { transform: scale(1.09) translate(-1.4%, -1%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .living-film-bg { animation: none !important; }
+}
