@@ -11,9 +11,11 @@
   <link rel="stylesheet" href="./lab-environments.css">
   <link rel="stylesheet" href="./lab-adventure.css?v=20261212-upgrade-2">
   <link rel="stylesheet" href="./kid-guide.css?v=20261212-upgrade-2">
+  <link rel="stylesheet" href="./cartoon-theme.css?v=20261212-cartoon-1">
   <script type="module" src="./robot-lab.bundle.js?v=20261212-upgrade-2"></script>
   <script type="module" src="./portrait-appearance.js"></script>
   <script type="module" src="./kid-guide.js?v=20261212-upgrade-2"></script>
+  <script type="module" src="./learning-report-ui.js?v=20261212-cartoon-1"></script>
 </head>
 <body>
   <header class="lab-header"><a href="./robot-lab.html" class="playland-brand"><span>ϟ</span><div>汽车人玩学乐园<small>LITTLE HEROES, BIG ADVENTURES</small></div></a><nav class="lab-links" aria-label="学习入口"><a href="./robot-lab.html" class="nav-current">玩学基地</a><a href="./speaking.html">口语冒险</a><a href="./handbook.html">亲子手册</a></nav><button id="growth-open" class="parent-entry">家长中心 ↗</button></header>
@@ -64,7 +66,7 @@
     </aside>
   </main>
   <section class="family-section"><div><span class="eyebrow">SMALL STEPS, HAPPY GROWTH</span><h2>孩子负责好奇，<br>我们陪着探索。</h2><p>从动手到开口，让英语走进一次次有趣的游戏。</p><button id="family-report">看看孩子的成长护照 →</button></div><article><span>01</span><h3>先玩起来</h3><p>转一转、拆一拆，认识伙伴的身体部位。</p></article><article><span>02</span><h3>再说一句</h3><p>听清晰的英文示范，用短句和伙伴互动。</p></article><article><span>03</span><h3>看见成长</h3><p>收集探索徽章，记录每次真实发生的互动。</p></article></section>
-  <dialog id="growth-dialog" class="growth-dialog"><div class="growth-heading"><div><span class="eyebrow">MY LITTLE HERO PASSPORT</span><h2>小英雄成长护照</h2></div><button id="growth-close" aria-label="关闭成长护照">×</button></div><p>每一次勇敢探索，都值得被看见。以下是这台设备上的学习记录。</p><div id="growth-stats" class="growth-stats"></div><div id="growth-badges" class="growth-badges"></div><p id="adventure-growth" class="adventure-note"></p><div class="parent-advice"><b>给陪伴孩子的你</b><p>先听示范，再试着说；说一个词、点一个选项，都可以作为起点。建议一次完成一个小任务，按孩子的兴趣安排。</p><p>当前为本地引导式学习体验。互动次数包含点选与打字，不等同于口语能力评分；语音识别依赖浏览器。记录仅保存在当前浏览器。</p></div><div class="growth-links"><a href="./handbook.html">打开亲子学习手册 ↗</a><button id="download-report">保存学习记录 ↓</button></div></dialog>
+  <dialog id="growth-dialog" class="growth-dialog"><div class="growth-heading"><div><span class="eyebrow">MY LITTLE HERO PASSPORT</span><h2>小英雄成长护照</h2></div><button id="growth-close" aria-label="关闭成长护照">×</button></div><p>每一次勇敢探索，都值得被看见。以下是这台设备上的学习记录。</p><div id="growth-stats" class="growth-stats"></div><div id="growth-badges" class="growth-badges"></div><p id="adventure-growth" class="adventure-note"></p><div class="parent-advice"><b>给陪伴孩子的你</b><p>先听示范，再试着说；说一个词、点一个选项，都可以作为起点。建议一次完成一个小任务，按孩子的兴趣安排。</p><p>当前为本地引导式学习体验。互动次数包含点选与打字，不等同于口语能力评分；语音识别依赖浏览器。记录仅保存在当前浏览器。</p></div><div class="growth-links"><a href="./handbook.html">打开亲子学习手册 ↗</a><button type="button" data-open-learning-report>查看详细提高建议 ★</button><button id="download-report">保存学习记录 ↓</button></div></dialog>
   <div id="lab-toast" class="lab-toast" role="status" hidden></div>
   <footer class="lab-footer"><span>TAKE IT APART. PUT IT TOGETHER. SAY IT OUT LOUD.</span><span>和伙伴一起，勇敢说英语。 · <a href="./robot-lab-credits.html">模型与声音来源</a></span></footer>
   <noscript>请启用 JavaScript，打开机器人维修站。</noscript>
