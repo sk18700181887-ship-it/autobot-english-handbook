@@ -1,0 +1,402 @@
+/* 10x Living Dynamic Stage & Interactive Micro-FX Layer (Speaking Club, Robot Lab, Handbook). */
+
+/* === 1. Speaking Club Dynamic Animated Stage === */
+.character-stage {
+  position: relative;
+  overflow: hidden;
+  transition: background .45s ease;
+}
+.living-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+/* Dynamic sky & mood overlays by mission / atmosphere */
+.character-stage[data-living-mood='sunny'] {
+  background: linear-gradient(175deg, #dcf4ff 0%, #f7fbe2 58%, #cde6b8 100%);
+}
+.character-stage[data-living-mood='space'] {
+  background: linear-gradient(170deg, #1b3158 0%, #2c4e7e 56%, #456d96 100%);
+}
+.character-stage[data-living-mood='forest'] {
+  background: linear-gradient(175deg, #c9edd7 0%, #e4f6cf 56%, #a9d494 100%);
+}
+.character-stage[data-living-mood='party'] {
+  background: linear-gradient(165deg, #ffe7d4 0%, #fff4cf 52%, #e0f2d9 100%);
+}
+.character-stage[data-living-mood='city'] {
+  background: linear-gradient(175deg, #cbe8fb 0%, #e9f4fa 55%, #bed2da 100%);
+}
+.character-stage[data-living-mood='rescue'] {
+  background: linear-gradient(175deg, #ffe6cf 0%, #fff4dc 54%, #c9dbbd 100%);
+}
+.character-stage[data-living-mood='space'] .character-label h2,
+.character-stage[data-living-mood='space'] .character-label > span,
+.character-stage[data-living-mood='space'] .character-label p,
+.character-stage[data-living-mood='space'] .stage-top,
+.character-stage[data-living-mood='space'] .stage-bottom,
+.character-stage[data-living-mood='space'] .voice-light,
+.character-stage[data-living-mood='space'] #movie-version,
+.character-stage[data-living-mood='space'] #movie-source {
+  color: #f4f9ff !important;
+  text-shadow: 0 2px 8px #0c1d3866;
+}
+.character-stage.has-workshop-scene[data-living-mood='space'] {
+  background: radial-gradient(circle at 22% 18%, #2d5594 0%, #15284c 52%, #0c1934 100%) !important;
+}
+.character-stage.has-workshop-scene[data-living-mood='forest'] {
+  background: linear-gradient(175deg, #c2edd4 0%, #e1f6ca 54%, #9fd08c 100%) !important;
+}
+.character-stage.has-workshop-scene[data-living-mood='party'] {
+  background: linear-gradient(165deg, #ffe2cc 0%, #fff4c9 52%, #daf2d4 100%) !important;
+}
+.character-stage.has-workshop-scene[data-living-mood='city'] {
+  background: linear-gradient(175deg, #c3e6fc 0%, #e7f4fb 55%, #b6cdd8 100%) !important;
+}
+.character-stage.has-workshop-scene[data-living-mood='rescue'] {
+  background: linear-gradient(175deg, #ffe1c7 0%, #fff2d6 54%, #c4dab9 100%) !important;
+}
+.character-stage.has-workshop-scene[data-living-mood='space']:before {
+  background: radial-gradient(circle at 50% 45%, #7de8ff2b, transparent 70%);
+}
+.character-stage.has-workshop-scene[data-living-mood]:not([data-living-mood='sunny']):before {
+  background: linear-gradient(180deg, #ffffff28 0%, transparent 45%, #ffffff18 100%);
+}
+.character-stage[data-living-mood='space'] .living-backdrop:after {
+  content: '✦   ★     ✦       ✧    ★     ✦';
+  position: absolute;
+  top: 10%;
+  left: 8%;
+  right: 8%;
+  font-size: 16px;
+  letter-spacing: 14px;
+  color: #fff3b0cc;
+  text-align: center;
+  animation: living-float-orb 3.8s ease-in-out infinite;
+}
+.character-stage .scene-token,
+.character-stage.has-workshop-scene .scene-token {
+  bottom: 94px;
+  right: 14px;
+  z-index: 6;
+}
+
+/* Sunbeams, clouds, stars, floating orbs & pulsing radar ring */
+.living-sunbeam {
+  position: absolute;
+  top: -30%;
+  left: 50%;
+  width: 150%;
+  height: 150%;
+  transform: translateX(-50%);
+  background: repeating-conic-gradient(from 0deg, #fff6cc24 0deg 12deg, transparent 12deg 28deg);
+  animation: living-spin 36s linear infinite;
+  opacity: .75;
+}
+.character-stage[data-living-mood='space'] .living-sunbeam {
+  background: repeating-conic-gradient(from 0deg, #7be8ff16 0deg 10deg, transparent 10deg 30deg);
+}
+.living-cloud {
+  position: absolute;
+  background: #ffffffc8;
+  border-radius: 999px;
+  filter: drop-shadow(0 4px 8px #26483910);
+  animation: living-drift 18s ease-in-out infinite alternate;
+}
+.living-cloud:before,
+.living-cloud:after {
+  content: '';
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+.living-cloud.c1 { width: 88px; height: 26px; top: 14%; left: 6%; }
+.living-cloud.c1:before { width: 38px; height: 38px; top: -18px; left: 14px; }
+.living-cloud.c1:after { width: 28px; height: 28px; top: -12px; left: 42px; }
+.living-cloud.c2 { width: 72px; height: 22px; top: 24%; right: 7%; animation-duration: 22s; animation-direction: alternate-reverse; opacity: .8; }
+.living-cloud.c2:before { width: 32px; height: 32px; top: -14px; left: 16px; }
+.living-cloud.c2:after { width: 24px; height: 24px; top: -10px; left: 38px; }
+.character-stage[data-living-mood='space'] .living-cloud { opacity: .12; }
+
+.living-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff, #ffe378 55%, transparent 100%);
+  animation: living-float-orb 5.5s ease-in-out infinite;
+  opacity: .85;
+}
+.living-orb.o1 { width: 12px; height: 12px; left: 14%; bottom: 26%; animation-delay: 0s; }
+.living-orb.o2 { width: 16px; height: 16px; right: 16%; bottom: 34%; animation-delay: 1.2s; background: radial-gradient(circle at 35% 35%, #ffffff, #7ce5ff 55%, transparent 100%); }
+.living-orb.o3 { width: 10px; height: 10px; left: 32%; top: 28%; animation-delay: 2.3s; background: radial-gradient(circle at 35% 35%, #ffffff, #96f2a6 55%, transparent 100%); }
+.living-orb.o4 { width: 14px; height: 14px; right: 28%; top: 20%; animation-delay: 3.1s; background: radial-gradient(circle at 35% 35%, #ffffff, #ff9fb8 55%, transparent 100%); }
+.living-orb.o5 { width: 9px; height: 9px; left: 74%; bottom: 22%; animation-delay: .8s; }
+
+.living-ring {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  width: 240px;
+  height: 240px;
+  transform: translateX(-50%) scale(.85);
+  border-radius: 50%;
+  border: 3px dashed #ffd35988;
+  animation: living-ring-breathe 4.5s ease-in-out infinite;
+}
+.character-stage.speaking .living-ring {
+  border-color: #5ee3ff;
+  border-style: solid;
+  animation: living-soundwave 1.1s ease-out infinite;
+}
+
+/* Alive Hero Character Portrait */
+.character-stage .hero-image {
+  cursor: pointer;
+  z-index: 3;
+  animation: living-hero-breathe 3.8s ease-in-out infinite;
+  transition: transform .22s cubic-bezier(.34,1.56,.64,1), filter .25s;
+}
+.character-stage .hero-image:hover {
+  filter: drop-shadow(0 14px 16px #26483940) brightness(1.04);
+}
+.character-stage.speaking .hero-image {
+  animation: living-hero-talk .58s ease-in-out infinite alternate;
+}
+.character-stage .hero-image.is-bouncing {
+  animation: living-hero-jump .62s cubic-bezier(.34,1.56,.64,1) !important;
+}
+.character-stage .hero-image.is-entering {
+  animation: living-hero-enter .46s cubic-bezier(.22,1.28,.36,1) !important;
+}
+
+/* Energy burst wave overlay */
+.living-shockwave {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 5px solid #ffd45a;
+  box-shadow: 0 0 24px #ffd45aaa, inset 0 0 18px #7ce8ff88;
+  transform: translate(-50%, -50%) scale(.3);
+  pointer-events: none;
+  z-index: 6;
+  animation: living-shock .75s cubic-bezier(.16,.84,.44,1) forwards;
+}
+
+/* Floating reaction speech sticker over character */
+.living-reaction {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  transform: translate(-50%, 0);
+  z-index: 7;
+  pointer-events: none;
+  background: #fffdf3;
+  border: 2.5px solid #f0b940;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #5b3b09;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px #223c3128;
+  animation: living-pop-up 1.25s cubic-bezier(.22,1.25,.36,1) forwards;
+}
+
+/* Speaking Club Interactive Toy Bar inside stage */
+.stage-toys {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 42px;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.stage-toy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 2px solid #d7c589;
+  background: #fffdf4eb;
+  color: #3f5548;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #d5cca9;
+  backdrop-filter: blur(4px);
+  transition: transform .15s, box-shadow .15s, background .15s;
+}
+.stage-toy-btn:hover {
+  background: #fff6d2;
+  transform: translateY(-2px);
+}
+.stage-toy-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 #d5cca9;
+}
+
+/* Live Sound Equalizer Bars on Speaking Club */
+.living-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 13px;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+.living-eq i {
+  display: block;
+  width: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: #f2b43b;
+  transition: height .15s;
+}
+.character-stage.speaking .living-eq i {
+  animation: living-eq-bar .48s ease-in-out infinite alternate;
+}
+.character-stage.speaking .living-eq i:nth-child(2) { animation-delay: .12s; }
+.character-stage.speaking .living-eq i:nth-child(3) { animation-delay: .24s; }
+.character-stage.speaking .living-eq i:nth-child(4) { animation-delay: .36s; }
+
+/* === 2. Robot Lab 3D Interactive FX Toy Bar === */
+.handbook-embed .lab-fx-bar { display: none !important; }
+.lab-fx-bar {
+  position: absolute;
+  top: 52px;
+  right: 16px;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.lab-fx-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  border: 2px solid #e4c673;
+  background: #fffdf3eb;
+  color: #4f5e48;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #c9bfa0;
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+  transition: transform .15s, background .15s;
+}
+.lab-fx-btn:hover { background: #fff4cc; transform: scale(1.04); }
+.lab-fx-btn:active { transform: scale(.96); }
+
+/* Hero banner gentle alive bobbing on Robot Lab */
+.playland-intro .hero-sun { animation: living-spin-gentle 14s ease-in-out infinite alternate; }
+.playland-intro .hero-bee { animation: living-hero-breathe 3.6s ease-in-out infinite; }
+.playland-intro .hero-optimus { animation: living-hero-breathe 4.2s ease-in-out infinite .6s; }
+.playland-intro .hero-arcee { animation: living-hero-breathe 3.9s ease-in-out infinite 1.2s; }
+.playland-intro .hero-sticker { animation: living-sticker-bob 3.4s ease-in-out infinite; }
+
+/* === 3. Handbook Lively Micro-Interactions === */
+.chapter-heading { position: relative; overflow: hidden; }
+.chapter-stamp { animation: living-sticker-bob 4.2s ease-in-out infinite; }
+.word-card.is-popping { animation: living-card-pop .4s cubic-bezier(.34,1.56,.64,1); }
+.living-spark {
+  position: fixed;
+  pointer-events: none;
+  z-index: 96;
+  font-size: 16px;
+  font-weight: 800;
+  transform: translate(-50%, -50%);
+  animation: living-spark-fly .75s cubic-bezier(.16,.84,.44,1) forwards;
+}
+
+/* === 4. Keyframes === */
+@keyframes living-spin { to { transform: translateX(-50%) rotate(360deg); } }
+@keyframes living-spin-gentle { 0% { transform: rotate(8deg) scale(1); } 100% { transform: rotate(20deg) scale(1.06); } }
+@keyframes living-drift { 0% { transform: translateX(-12px); } 100% { transform: translateX(18px); } }
+@keyframes living-float-orb {
+  0%, 100% { transform: translateY(0) scale(.9); opacity: .55; }
+  50% { transform: translateY(-22px) scale(1.25); opacity: 1; }
+}
+@keyframes living-ring-breathe {
+  0%, 100% { transform: translateX(-50%) scale(.84) rotate(0deg); opacity: .45; }
+  50% { transform: translateX(-50%) scale(.96) rotate(18deg); opacity: .82; }
+}
+@keyframes living-soundwave {
+  0% { transform: translateX(-50%) scale(.7); opacity: .95; }
+  100% { transform: translateX(-50%) scale(1.32); opacity: 0; }
+}
+@keyframes living-hero-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-7px) scale(1.015); }
+}
+@keyframes living-hero-talk {
+  0% { transform: translateY(0) scale(1, 1); }
+  100% { transform: translateY(-9px) scale(1.03, .98); }
+}
+@keyframes living-hero-jump {
+  0% { transform: translateY(0) scale(1, 1); }
+  25% { transform: translateY(4px) scale(1.08, .92); }
+  55% { transform: translateY(-24px) scale(.96, 1.06) rotate(-3deg); }
+  80% { transform: translateY(2px) scale(1.03, .97); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes living-hero-enter {
+  0% { opacity: .25; transform: translateY(22px) scale(.86); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes living-shock {
+  0% { transform: translate(-50%, -50%) scale(.35); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(5.4); opacity: 0; }
+}
+@keyframes living-pop-up {
+  0% { opacity: 0; transform: translate(-50%, 14px) scale(.6); }
+  18% { opacity: 1; transform: translate(-50%, -6px) scale(1.06); }
+  75% { opacity: 1; transform: translate(-50%, -18px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -32px) scale(.92); }
+}
+@keyframes living-eq-bar {
+  0% { height: 4px; }
+  100% { height: 13px; }
+}
+@keyframes living-sticker-bob {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(-3deg) translateY(-5px); }
+}
+@keyframes living-card-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.07) translateY(-4px); }
+  100% { transform: scale(1); }
+}
+@keyframes living-spark-fly {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(.6); }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--sx)), calc(-50% + var(--sy))) scale(1.2); }
+}
+
+/* Narrow viewports */
+@media (max-width: 700px) {
+  .stage-toys { bottom: 34px; gap: 4px; left: 8px; right: 8px; }
+  .stage-toy-btn { font-size: 9px; padding: 4px 7px; border-width: 1.5px; }
+  .character-stage .scene-token,
+  .character-stage.has-workshop-scene .scene-token { bottom: 74px; }
+  .lab-fx-bar { top: 44px; right: 8px; gap: 5px; }
+  .lab-fx-btn { font-size: 9px; padding: 5px 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .living-sunbeam, .living-cloud, .living-orb, .living-ring,
+  .character-stage .hero-image, .living-shockwave, .living-reaction,
+  .living-eq i, .playland-intro .hero-sun, .playland-intro .hero-bee,
+  .playland-intro .hero-optimus, .playland-intro .hero-arcee,
+  .playland-intro .hero-sticker, .chapter-stamp, .word-card, .living-spark {
+    animation: none !important;
+  }
+}
